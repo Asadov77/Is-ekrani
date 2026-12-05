@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TİTİBON · İş ekranı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a wall screen read from across the room
+   IDEA a shop-floor job board: one column per person, cards pinned in order
+   PICTURE the board itself, filling the screen
+   COLOUR night navy ground, white ink, TİTİBON blue #4A9DBF, amber for today, red for late
+   TYPE Inter throughout, heavy for names
+   LAYOUT clock bar on top, columns across, legend bar at the bottom; phone stacks columns */
+:root{color-scheme:dark;--bg:#0d1f2b;--panel:#152c3b;--card:#1d3849;--line:#2a4a5e;--ink:#f4f8fb;--soft:#a9c2d1;--blue:#4A9DBF;--sky:#8cc6e0;--amber:#f2b84b;--red:#ff6b5e;--redbg:#3a2228;--green:#7fd1a3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.wrap{height:100%;display:flex;flex-direction:column;gap:clamp(10px,2vh,22px);padding-block:clamp(12px,2.4vh,28px);padding-left:max(2.4vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(22px,3.4vh,46px);font-weight:700;letter-spacing:-.01em}
+.top h1 span{color:var(--sky);font-weight:600}
+.clock{font-size:clamp(22px,3.4vh,46px);font-weight:700;font-variant-numeric:tabular-nums}
+.date{font-size:clamp(14px,2vh,24px);color:var(--soft);margin-left:.6em;font-weight:500}
+.grid{flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(10px,1.6vh,20px);align-content:start}
+.col{background:var(--panel);border-radius:14px;overflow:hidden;align-self:start;max-height:100%;padding:clamp(10px,1.6vh,20px) clamp(10px,1.1vw,18px);display:flex;flex-direction:column;gap:clamp(6px,1vh,12px)}
+.col h2{margin:0 0 2px;font-size:clamp(18px,2.6vh,32px);font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid var(--line);padding-bottom:.4em}
+.col h2 small{font-size:.62em;color:var(--soft);font-weight:600;white-space:nowrap}
+.t{background:var(--card);border-radius:10px;border-left:7px solid var(--blue);padding:clamp(8px,1vh,14px) clamp(10px,.9vw,16px);font-size:clamp(16px,2.15vh,28px);line-height:1.3;overflow-wrap:anywhere}
+.t .d{display:block;margin-top:.25em;font-size:.72em;font-weight:600;color:var(--soft)}
+.t.today{border-left-color:var(--amber)}.t.today .d{color:var(--amber)}
+.t.late,.t.urg{border-left-color:var(--red)}.t.late{background:var(--redbg)}.t.late .d,.t.urg .d{color:#ffb1a8}
+.more{font-size:clamp(14px,1.8vh,22px);color:var(--soft)}
+.empty{font-size:clamp(20px,3vh,36px);color:var(--green);padding:4vh 0;text-align:center;grid-column:1/-1}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:clamp(14px,1.9vh,24px);color:var(--soft)}
+.foot b{color:var(--green);font-size:1.3em}
+.legend{display:flex;gap:1.4em;flex-wrap:wrap}
+.legend i{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin-right:.4em;vertical-align:-.08em}
+.btns{display:flex;gap:8px;flex-wrap:wrap;transition:opacity .5s}
+.idle .btns{opacity:0}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#06202d}
+.btn:hover{border-color:var(--sky)}
+/* idarə rejimi */
+.form{background:var(--panel);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2.4fr) minmax(0,1fr) auto auto;gap:10px;align-items:end}
+.f{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--soft);font-weight:600}
+.f input,.f select{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;color:var(--ink);min-height:44px;width:100%}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;color:#ffb1a8;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.row .acts{display:flex;gap:6px;flex:none}
+.mini{background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;cursor:pointer;min-height:38px;color:var(--ink)}
+.mini.ok{border-color:var(--green);color:var(--green)}
+.mini.del{color:var(--soft)}
+.edit .t{font-size:17px}
+.wrap.edit{height:auto;min-height:100%}.edit .grid{overflow:visible}.edit .col{max-height:none}
+@media(max-width:760px){.wrap{height:auto;min-height:100%}.grid{overflow:visible}.col{max-height:none}}
+.note{font-size:14px;color:var(--soft)}
+.saving{position:fixed;inset:0;background:rgba(6,20,28,.7);display:grid;place-items:center;font-size:22px;font-weight:600;z-index:9}
+@media(max-width:760px){.form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form .wide{grid-column:1/-1}}
+
+.status{font-size:clamp(12px,1.5vh,18px);color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="top"><h1>TİTİBON <span>· Bugünkü işlər</span></h1><div><span class="clock" id="clock">--:--</span><span class="date" id="date"></span></div></div>
+  <div class="grid" id="grid"><div class="empty" style="color:var(--soft)">Yüklənir…</div></div>
+  <div class="foot"><div class="legend"><span><i style="background:var(--red)"></i>Gecikib / təcili</span><span><i style="background:var(--amber)"></i>Bu gün</span><span><i style="background:var(--blue)"></i>Sonra</span></div><div>Görülən iş: <b id="done">0</b></div><div class="btns"><span class="status" id="status"></span><button class="btn" id="fs">Tam ekran</button></div></div>
+</div>
+<script>
+{
+const SHEET='1bErUrvlJp8COzlHutajasc27hfzRzY15Ks01xJVw-Wk';
+const URL_='https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:csv&range=A2:F300&headers=1';
+const ORDER=['Rafiq · anbar','Azər · təchizat','Rauf · qaytarma','Nərmin · vizual','Vüsalə · 1C','Mağaza','Mağaza · Abşeron','Mağaza · TuralBaby','Mağaza · Nizami','MiniHug sexi'];
+const MAX=5,$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const W=['Bazar','Bazar ertəsi','Çərşənbə axşamı','Çərşənbə','Cümə axşamı','Cümə','Şənbə'],M=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'];
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())};
+function csv(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!=='\r')f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+function iso(s){s=(s||'').trim();let m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);if(m)return m[3]+'-'+pad(m[2])+'-'+pad(m[1]);m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return m[0];m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(m)return m[3]+'-'+pad(m[1])+'-'+pad(m[2]);return ''}
+function render(tasks){
+  const d=today(),open=tasks.filter(t=>!t.done);
+  const rank=t=>t.urgent||(t.due&&t.due<d)?0:t.due===d?1:t.due?2:3;
+  const people=[...new Set(open.map(t=>t.who))].sort((a,b)=>{const i=ORDER.indexOf(a),j=ORDER.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b)});
+  $('#grid').innerHTML=people.map(p=>{const l=open.filter(t=>t.who===p).sort((a,b)=>rank(a)-rank(b)||(a.due||'9').localeCompare(b.due||'9'));
+    return '<section class="col"><h2>'+esc(p)+'<small>'+l.length+' iş</small></h2>'+l.slice(0,MAX).map(t=>{const late=t.due&&t.due<d,tod=t.due===d;
+      const lab=[t.urgent?'TƏCİLİ':'',late?'Gecikib · '+t.due.split('-').reverse().join('.'):tod?'Bu gün':t.due?'Son: '+t.due.split('-').reverse().join('.'):''].filter(Boolean).join(' · ');
+      return '<div class="t'+(late?' late':tod?' today':'')+(t.urgent?' urg':'')+'">'+esc(t.text)+(lab?'<span class="d">'+esc(lab)+'</span>':'')+'</div>'}).join('')+(l.length>MAX?'<div class="more">+ daha '+(l.length-MAX)+' iş</div>':'')+'</section>'}).join('')||'<div class="empty">Açıq tapşırıq yoxdur ✓</div>';
+  $('#done').textContent=tasks.filter(t=>t.done).length;
+}
+async function load(){
+  try{const r=await fetch(URL_+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const rows=csv(await r.text());
+    const h=rows.shift()||[];const ix=n=>h.findIndex(x=>x.trim()===n);
+    const a=ix('İşçi'),b=ix('Tapşırıq'),c=ix('Son tarix'),u=ix('Təcili'),s=ix('Status');
+    const tasks=rows.filter(r=>(r[b]||'').trim()&&(r[a]||'').trim()).map(r=>({who:r[a].trim(),text:r[b].trim(),due:iso(r[c]),urgent:/^b/i.test((r[u]||'').trim()),done:/edildi/i.test(r[s]||'')}));
+    render(tasks);const n=new Date();$('#status').textContent='Yeniləndi '+pad(n.getHours())+':'+pad(n.getMinutes());
+  }catch(e){$('#status').textContent='Bağlantı yoxdur — yenidən cəhd edilir…'}
+}
+function tick(){const n=new Date();$('#clock').textContent=pad(n.getHours())+':'+pad(n.getMinutes());$('#date').textContent=n.getDate()+' '+M[n.getMonth()]+', '+W[n.getDay()]}
+tick();load();setInterval(tick,15000);setInterval(load,30000);
+setTimeout(()=>location.reload(),6*3600*1000);
+$('#fs').onclick=()=>{const d=document.documentElement;try{(document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()).catch(()=>{})}catch(e){}};
+let idle;addEventListener('mousemove',()=>{const w=$('#wrap');w.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>w.classList.add('idle'),4000)});
+}
+</script>
+</body>
+</html>
